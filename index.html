@@ -128,6 +128,28 @@ section{padding:clamp(68px,9vw,118px) 0;scroll-margin-top:70px}
 .card li{margin-bottom:6px}
 .msg{background:var(--bg-alt);border-left:3px solid var(--accent-line);padding:14px 16px;font-size:15px;margin:18px 0 22px;white-space:pre-line}
 @media (max-width:900px){.ask{grid-template-columns:1fr}.ask .card{position:static}}
+/* базовый курс */
+.course{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,80px);align-items:center}
+.price{display:flex;align-items:baseline;gap:12px 20px;flex-wrap:wrap;margin:26px 0 0;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.price b{font-family:'Forum',serif;font-weight:400;font-size:clamp(40px,4.4vw,56px);line-height:1;white-space:nowrap}
+.price b small{font-family:'Manrope',sans-serif;font-weight:600;font-size:.55em}
+.price span{color:var(--muted);font-size:15px;max-width:19em;line-height:1.4}
+.course .ticks{margin-top:8px}
+.week{background:var(--dark);color:var(--on-dark);padding:clamp(24px,3vw,40px)}
+.week h3{margin-bottom:22px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.days div{aspect-ratio:1;border:1px solid var(--line-dark);display:grid;place-items:center;font-family:'Forum',serif;font-size:clamp(18px,2vw,26px)}
+.days .t{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.days-l{display:grid;grid-template-columns:1fr 6fr;gap:6px;margin:10px 0 26px;font-size:12px;color:var(--muted-dark);text-transform:uppercase;letter-spacing:.1em;line-height:1.3}
+.days-l span{border-top:1px solid var(--line-dark);padding-top:8px}
+.tech{list-style:none;padding:0;margin:0}
+.tech li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line-dark)}
+.tech b{font-family:'Forum',serif;font-weight:400;font-size:clamp(21px,2vw,25px)}
+.models{display:flex;align-items:center;gap:7px;color:var(--muted-dark);font-size:14px;white-space:nowrap}
+.models i{width:12px;height:12px;border-radius:50%;border:1px solid var(--on-dark)}
+.models i+i{margin-right:4px}
+.wk-note{margin:18px 0 0;font-size:15px;color:var(--muted-dark)}
+@media (max-width:900px){.course{grid-template-columns:1fr}}
 /* сертификат */
 .cert{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(28px,5vw,80px);align-items:center}
 .cert img{width:100%;aspect-ratio:1/1;object-fit:cover}
@@ -215,7 +237,7 @@ footer{background:var(--dark);color:var(--on-dark);padding:60px 0 36px;border-to
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
 <header><div class="wrap bar"><a class="logo" href="#top" aria-label="Saule Sydykova, на главную"><b>SAULE SYDYKOVA</b><span>колорист · обучение</span></a>
-<nav id="menu" aria-label="Разделы"><a href="#raboty">Работы</a><a href="#obuchenie">Обучение</a><a href="#sertifikat">Сертификат</a><a href="#o-saule">О Сауле</a><a href="#forma">Форма</a><a href="#kontakty">Контакты</a></nav>
+<nav id="menu" aria-label="Разделы"><a href="#kurs">Курс</a><a href="#raboty">Работы</a><a href="#obuchenie">Вопрос Сауле</a><a href="#sertifikat">Сертификат</a><a href="#o-saule">О Сауле</a><a href="#forma">Форма</a><a href="#kontakty">Контакты</a></nav>
 <a class="btn hbtn" href="https://wa.me/77021991888?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%A1%D0%B0%D1%83%D0%BB%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%BE%D0%BB%D0%BE%D1%80%D0%B8%D1%81%D1%82%D0%BE%D0%B2." target="_blank" rel="noopener">Написать Сауле</a>
 <button class="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Открыть меню"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
 </div></header>
@@ -225,19 +247,46 @@ footer{background:var(--dark);color:var(--on-dark);padding:60px 0 36px;border-to
 <div data-enter>
 <p class="eyebrow">Колорист и технолог ESTEL · Астана</p>
 <h1>Обучение колористов в Астане: <em>с нуля</em> и повышение</h1>
-<p class="lead">Сауле Сыдыкова 14 лет делает блонд без повреждения волос. На курсе показывает свои техники: AirTouch, мелирование с контурингом, выход в блонд и исправление чужого цвета.</p>
-<div class="cta"><a class="btn" href="https://wa.me/77021991888?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%A1%D0%B0%D1%83%D0%BB%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%BE%D0%BB%D0%BE%D1%80%D0%B8%D1%81%D1%82%D0%BE%D0%B2%3A%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%83%2C%20%D1%86%D0%B5%D0%BD%D1%83%20%D0%B8%20%D0%B1%D0%BB%D0%B8%D0%B6%D0%B0%D0%B9%D1%88%D1%83%D1%8E%20%D0%B4%D0%B0%D1%82%D1%83." target="_blank" rel="noopener">Спросить про обучение</a>
-<a class="link" href="#raboty">Посмотреть работы</a></div>
+<p class="lead">Сауле Сыдыкова 14 лет делает блонд без повреждения волос. На базовом курсе за 7 дней вы отработаете три её техники: мелирование, AirTouch и бразильский блонд, каждую на двух моделях.</p>
+<div class="cta"><a class="btn" href="https://wa.me/77021991888?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%A1%D0%B0%D1%83%D0%BB%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%B1%D0%B0%D0%B7%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%BA%D1%83%D1%80%D1%81%20%D0%BF%D0%BE%20%D0%BA%D0%BE%D0%BB%D0%BE%D1%80%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B5%20(7%20%D0%B4%D0%BD%D0%B5%D0%B9).%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D0%B1%D0%BB%D0%B8%D0%B6%D0%B0%D0%B9%D1%88%D1%83%D1%8E%20%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D1%83%D1%8E%20%D0%B4%D0%B0%D1%82%D1%83." target="_blank" rel="noopener">Записаться на курс</a>
+<a class="link" href="#kurs">Программа курса</a></div>
 <ul class="facts">
+<li><b>7 дней</b>индивидуально</li>
+<li><b>6 моделей</b>предоставляются</li>
 <li><b>14 лет</b>в окрашивании</li>
 <li><b>ESTEL</b>технолог компании</li>
-<li><b>Колорист года</b>награда, декабрь 2025</li>
-<li><b>Kaspi Red</b>и рассрочка</li>
 </ul>
 </div>
 <div class="frame" data-enter="2"><img src="img/blond-white.webp" width="420" height="525" alt="Холодный блонд на длинных волнистых волосах, работа Сауле" fetchpriority="high"></div>
 </div></section>
-<section id="raboty">
+<section id="kurs">
+<div class="wrap course">
+<div>
+<p class="eyebrow">Базовый курс</p>
+<h2>Базовый курс по колористике за 7 дней</h2>
+<p class="lead" style="margin-top:20px">Обучение индивидуальное, с Сауле один на один. Первый день теория, следующие шесть дней работа руками на моделях.</p>
+<div class="price"><b>300 000 <small>₸</small></b><span>Можно оплатить через Kaspi Red или в Kaspi рассрочку</span></div>
+<ul class="ticks">
+<li>Модели и расходные материалы предоставляются</li>
+<li>Именной сертификат по окончании</li>
+<li>Учит Сауле: колорист 14 лет, технолог ESTEL</li>
+</ul>
+<div class="cta" style="margin-top:0"><a class="btn" href="https://wa.me/77021991888?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%A1%D0%B0%D1%83%D0%BB%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%B1%D0%B0%D0%B7%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%BA%D1%83%D1%80%D1%81%20%D0%BF%D0%BE%20%D0%BA%D0%BE%D0%BB%D0%BE%D1%80%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B5%20(7%20%D0%B4%D0%BD%D0%B5%D0%B9).%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D0%B1%D0%BB%D0%B8%D0%B6%D0%B0%D0%B9%D1%88%D1%83%D1%8E%20%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D1%83%D1%8E%20%D0%B4%D0%B0%D1%82%D1%83." target="_blank" rel="noopener">Записаться на курс</a>
+<a class="link" href="#obuchenie">Задать свой вопрос</a></div>
+</div>
+<div class="week">
+<h3>Семь дней курса</h3>
+<div class="days" aria-hidden="true"><div class="t">1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div></div>
+<div class="days-l"><span>теория</span><span>отработка на моделях</span></div>
+<ul class="tech">
+<li><b>Мелирование</b><span class="models"><i></i><i></i>2 модели</span></li>
+<li><b>AirTouch</b><span class="models"><i></i><i></i>2 модели</span></li>
+<li><b>Бразильский блонд</b><span class="models"><i></i><i></i>2 модели</span></li>
+</ul>
+<p class="wk-note">Каждую технику вы делаете своими руками на двух моделях, всего шесть моделей.</p>
+</div>
+</div></section>
+<section class="alt" id="raboty">
 <div class="wrap"><div class="sec-head"><p class="eyebrow">Из Instagram, 2025–2026</p><h2>Работы Сауле</h2>
 <p class="muted">Десять работ из ленты. Листайте стрелками, пальцем или клавишами. По названию работы можно сразу спросить Сауле про эту технику.</p></div></div>
 <div class="cf">
@@ -247,9 +296,9 @@ footer{background:var(--dark);color:var(--on-dark);padding:60px 0 36px;border-to
 </div>
 <div class="wrap"><div class="cf-cap" aria-live="polite"><p class="sub"></p><h3><a target="_blank" rel="noopener" href="#"></a></h3><dl></dl></div><div class="cf-dots"></div></div>
 </section>
-<section class="alt" id="obuchenie">
+<section class="" id="obuchenie">
 <div class="wrap"><div class="sec-head"><p class="eyebrow">Обучение</p><h2>Соберите вопрос Сауле</h2>
-<p class="muted">Выберите, кто вы и что хотите освоить. Ниже появится готовое сообщение: его можно отправить в WhatsApp одной кнопкой, а программу, длительность и цену Сауле пришлёт в ответ.</p></div>
+<p class="muted">Выберите, кто вы и что хотите освоить. Справа появится готовое сообщение: его можно отправить в WhatsApp одной кнопкой. Про повышение и семинар Сауле ответит там же.</p></div>
 <div class="ask">
 <div>
 <div class="step"><h3>1. Кто вы</h3><div class="opts who"></div></div>
@@ -262,16 +311,16 @@ footer{background:var(--dark);color:var(--on-dark);padding:60px 0 36px;border-to
 <div class="frame"><img src="img/certificate.webp" width="1092" height="1111" loading="lazy" alt="Сертификат выпускника Basic color course от SAULE SYDYKOVA personal brand"></div>
 <div>
 <h2>Сертификат выпускника</h2>
-<p class="lead" style="margin-top:20px">Каждый, кто закончил базовый курс, получает сертификат SAULE SYDYKOVA Basic color course с подписью Сауле. Вручение Сауле выкладывает в Instagram.</p>
+<p class="lead" style="margin-top:20px">После базового курса выпускник получает именной сертификат SAULE SYDYKOVA Basic color course с подписью Сауле. Вручение Сауле выкладывает в Instagram.</p>
 <ul class="list">
-<li><b>Курс</b><span>Basic color course</span></li>
+<li><b>Курс</b><span>базовый курс по колористике, 7 дней</span></li>
 <li><b>В ленте</b><span>пять сертификатов выпускников, с июня 2025 по сентябрь 2026</span></li>
 <li><b>Оплата</b><span>Kaspi Red или Kaspi рассрочка</span></li>
 </ul>
 </div></div></section>
 <section id="o-saule">
 <div class="wrap about">
-<div class="frame"><img src="img/saule-portrait.webp" width="420" height="525" loading="lazy" alt="Сауле Сыдыкова"></div>
+<div class="frame"><img src="img/saule-afisha.webp" width="560" height="640" loading="lazy" alt="Сауле Сыдыкова"></div>
 <div>
 <p class="eyebrow">О Сауле</p>
 <h2>Сауле Сыдыкова</h2>
@@ -320,7 +369,7 @@ footer{background:var(--dark);color:var(--on-dark);padding:60px 0 36px;border-to
 </main>
 <footer><div class="wrap"><div class="foot">
 <div><a class="logo" href="#top" aria-label="Saule Sydykova, на главную"><b>SAULE SYDYKOVA</b><span>колорист · обучение</span></a><p style="color:var(--muted-dark);max-width:26em">Колорист и технолог ESTEL. Обучение колористов с нуля и повышение в Астане.</p></div>
-<div><h4>Разделы</h4><ul><li><a href="#raboty">Работы</a></li><li><a href="#obuchenie">Обучение</a></li><li><a href="#sertifikat">Сертификат</a></li><li><a href="#o-saule">О Сауле</a></li><li><a href="#forma">Форма</a></li><li><a href="#kontakty">Контакты</a></li></ul></div>
+<div><h4>Разделы</h4><ul><li><a href="#kurs">Курс</a></li><li><a href="#raboty">Работы</a></li><li><a href="#obuchenie">Вопрос Сауле</a></li><li><a href="#sertifikat">Сертификат</a></li><li><a href="#o-saule">О Сауле</a></li><li><a href="#forma">Форма</a></li><li><a href="#kontakty">Контакты</a></li></ul></div>
 <div><h4>Связь</h4><ul>
 <li><a href="https://wa.me/77021991888?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%A1%D0%B0%D1%83%D0%BB%D0%B5!" target="_blank" rel="noopener">WhatsApp</a></li>
 <li><a href="https://www.instagram.com/saulesydykova.colorist/" target="_blank" rel="noopener">Instagram</a></li>
@@ -374,7 +423,7 @@ window.CF_SLIDES=[{"src":"img/blond-white.webp","alt":"Холодный блон
   function measure(){width=cards[0].offsetWidth; frame.style.perspective=(width*PERSPECTIVE)+'px'; paint()}
   new ResizeObserver(measure).observe(frame); measure(); select(0);
 })();
-window.ASK={"who":[{"label":"Начинаю с нуля","hint":"хочу стать колористом","tag":"Базовый курс","title":"Обучение колористов с нуля","msg":"Хочу учиться на колориста с нуля.","text":"Для тех, кто ещё не красил клиентов. После курса выдаётся сертификат SAULE SYDYKOVA Basic color course.","items":["Учит Сауле сама: колорист 14 лет, технолог ESTEL","Сертификат выпускника базового курса","Оплата через Kaspi Red или Kaspi рассрочку"],"more":""},{"label":"Уже работаю мастером","hint":"нужно повышение","tag":"Повышение","title":"Повышение для практикующих мастеров","msg":"Я уже работаю мастером, хочу пройти повышение.","text":"Для мастеров, которые красят, но хотят увереннее работать с блондом, сложными техниками и исправлением цвета.","items":["Техники из работ Сауле: AirTouch, мелирование с контурингом, блонд","Разбор чужих ошибок: пересушенный блонд, ржавое полотно","Оплата через Kaspi Red или Kaspi рассрочку"],"more":""},{"label":"Учу команду салона","hint":"семинар на выезд","tag":"Семинар","title":"Семинар для салона или города","msg":"Хочу пригласить вас провести семинар для мастеров.","text":"В августе 2025 года Сауле провела первый семинар по завивкам в Актау. Тему, город и число мастеров обсудим в WhatsApp.","items":["Технолог компании ESTEL","Был выездной семинар по завивкам в Актау","Тема и программа под вашу команду"],"more":""}],"skills":["Блонд","AirTouch","Мелирование и контуринг","Балаяж и шатуш","Исправление чужого цвета","Завивка"]};
+window.ASK={"who":[{"label":"Начинаю с нуля","hint":"базовый курс, 7 дней","tag":"Базовый курс · 300 000 ₸","title":"Базовый курс по колористике","msg":"Хочу записаться на базовый курс по колористике (7 дней).","ask":"Подскажите ближайшую свободную дату.","text":"Семь дней индивидуально с Сауле: один день теории и шесть дней работы на моделях.","items":["Мелирование, AirTouch и бразильский блонд, по 2 модели на каждую технику","Модели и расходные материалы предоставляются","Именной сертификат по окончании","Оплата через Kaspi Red или Kaspi рассрочку"],"more":"#kurs","moreLabel":"Подробнее о курсе"},{"label":"Уже работаю мастером","hint":"нужно повышение","tag":"Повышение","title":"Повышение для практикующих мастеров","msg":"Я уже работаю мастером, хочу пройти повышение.","text":"Для мастеров, которые красят, но хотят увереннее работать с блондом, сложными техниками и исправлением цвета.","items":["Техники из работ Сауле: AirTouch, мелирование с контурингом, блонд","Разбор чужих ошибок: пересушенный блонд, ржавое полотно","Оплата через Kaspi Red или Kaspi рассрочку"],"more":""},{"label":"Учу команду салона","hint":"семинар на выезд","tag":"Семинар","title":"Семинар для салона или города","msg":"Хочу пригласить вас провести семинар для мастеров.","text":"В августе 2025 года Сауле провела первый семинар по завивкам в Актау. Тему, город и число мастеров обсудим в WhatsApp.","items":["Технолог компании ESTEL","Был выездной семинар по завивкам в Актау","Тема и программа под вашу команду"],"more":""}],"skills":["Мелирование","AirTouch","Бразильский блонд","Контуринг","Балаяж и шатуш","Исправление чужого цвета","Завивка"]};
 (function(){
   var A=window.ASK; var box=document.querySelector('.ask'); if(!A||!box) return;
   var who=0, skills=[];
@@ -384,9 +433,9 @@ window.ASK={"who":[{"label":"Начинаю с нуля","hint":"хочу ста
   A.skills.forEach(function(s){ var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-pressed','false'); b.textContent=s;
     b.addEventListener('click',function(){ var k=skills.indexOf(s); if(k<0) skills.push(s); else skills.splice(k,1); b.setAttribute('aria-pressed',k<0?'true':'false'); draw()}); skBox.appendChild(b); });
   function draw(){ var o=A.who[who];
-    var text='Здравствуйте, Сауле! '+o.msg+(skills.length?' Хочу освоить: '+skills.map(function(x){return /[A-Z]/.test(x)?x:x.toLowerCase()}).join(', ')+'.':'')+' Подскажите программу, длительность, цену и ближайшую дату.';
+    var text='Здравствуйте, Сауле! '+o.msg+(skills.length?' Хочу освоить: '+skills.map(function(x){return /[A-Z]/.test(x)?x:x.toLowerCase()}).join(', ')+'.':'')+' '+(o.ask||'Подскажите программу, длительность, цену и ближайшую дату.');
     card.innerHTML='<span class="tag">'+o.tag+'</span><h3>'+o.title+'</h3><p>'+o.text+'</p><ul>'+o.items.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'+
-      '<div class="msg" aria-live="polite">'+text+'</div><div class="cta" style="margin-top:0"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/77021991888?text='+encodeURIComponent(text)+'">Отправить вопрос в WhatsApp</a>'+(o.more?'<a class="link" href="'+o.more+'">Подробнее об обучении</a>':'')+'</div>'; }
+      '<div class="msg" aria-live="polite">'+text+'</div><div class="cta" style="margin-top:0"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/77021991888?text='+encodeURIComponent(text)+'">Отправить вопрос в WhatsApp</a>'+(o.more?'<a class="link" href="'+o.more+'">'+(o.moreLabel||'Подробнее об обучении')+'</a>':'')+'</div>'; }
   draw();
 })();</script>
 </body>
